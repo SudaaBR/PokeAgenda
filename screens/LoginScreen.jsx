@@ -1,17 +1,38 @@
 import React, { useState } from 'react';
-import { View, Text, TextInput, Button, StyleSheet, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, TextInput, Alert, StyleSheet, ImageBackground, TouchableOpacity } from 'react-native';
+import { supabase } from '../supabaseClient';
 
 export default function LoginScreen({ navigation }) {
     const [email, setEmail] = useState('');
     const [senha, setSenha] = useState('');
+    const [loading, setLoading] = useState(false);
 
-    const handleLogin = () => {
-        navigation.navigate('Inicio');
+    const handleLogin = async () => {
+        setLoading(true);
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email,
+            password: senha,
+        });
+        setLoading(false);
+
+        if (error) {
+            let mensagem = 'Erro desconhecido. Tente novamente.';
+            if (error.status === 400) {
+                mensagem = 'Email ou senha inválidos.';
+            } else if (error.status === 429) {
+                mensagem = 'Muitas tentativas. Tente mais tarde.';
+            } else if (error.message) {
+                mensagem = error.message;
+            }
+            Alert.alert('Erro no login', mensagem);
+        } else {
+            navigation.navigate('Inicio');
+        }
     };
 
     return (
         <ImageBackground
-            source={require('../assets/fundoLogin.jpg')}
+            source={require('../assets/FundoLogin1.jpg')}
             style={styles.background}
             resizeMode="cover"
         >
@@ -24,6 +45,8 @@ export default function LoginScreen({ navigation }) {
                     style={styles.input}
                     value={email}
                     onChangeText={setEmail}
+                    keyboardType="email-address"
+                    autoCapitalize="none"
                 />
 
                 <TextInput
@@ -35,8 +58,8 @@ export default function LoginScreen({ navigation }) {
                     onChangeText={setSenha}
                 />
 
-                <TouchableOpacity style={styles.button} onPress={handleLogin}>
-                    <Text style={styles.buttonText}>Entrar</Text>
+                <TouchableOpacity style={styles.button} onPress={handleLogin} disabled={loading}>
+                    <Text style={styles.buttonText}>{loading ? 'Entrando...' : 'Entrar'}</Text>
                 </TouchableOpacity>
 
                 <TouchableOpacity onPress={() => navigation.navigate('Register')}>
