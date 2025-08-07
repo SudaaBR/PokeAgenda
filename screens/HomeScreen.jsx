@@ -18,11 +18,222 @@ import { FavoritesContext } from '../contexts/FavoritesContext';
 const staticData = [
 
     {
+        name: 'bulbasaur',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png',
+        },
+        types: [{ type: { name: 'grass' } }, { type: { name: 'poison' } }],
+        generation: 1,
+    },
+    {
+        name: 'ivysaur',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png',
+        },
+        types: [{ type: { name: 'grass' } }, { type: { name: 'poison' } }],
+        generation: 1,
+    },
+    {
+        name: 'venusaur',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png',
+        },
+        types: [{ type: { name: 'grass' } }, { type: { name: 'poison' } }],
+        generation: 1,
+    },
+    {
+        name: 'charmander',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png',
+        },
+        types: [{ type: { name: 'fire' } }],
+        generation: 1,
+    },
+    {
+        name: 'charmeleon',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png',
+        },
+        types: [{ type: { name: 'fire' } }],
+        generation: 1,
+    },
+    {
+        name: 'charizard',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png',
+        },
+        types: [{ type: { name: 'fire' } }, { type: { name: 'flying' } }],
+        generation: 1,
+    },
+    {
+        name: 'squirtle',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png',
+        },
+        types: [{ type: { name: 'water' } }],
+        generation: 1,
+    },
+    {
+        name: 'wartortle',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/8.png',
+        },
+        types: [{ type: { name: 'water' } }],
+        generation: 1,
+    },
+    {
+        name: 'blastoise',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png',
+        },
+        types: [{ type: { name: 'water' } }],
+        generation: 1,
+    },
+    {
+        name: 'caterpie',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png',
+        },
+        types: [{ type: { name: 'bug' } }],
+        generation: 1,
+    },
+    {
+        name: 'metapod',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png',
+        },
+        types: [{ type: { name: 'bug' } }],
+        generation: 1,
+    },
+    {
+        name: 'butterfree',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/12.png',
+        },
+        types: [{ type: { name: 'bug' } }, { type: { name: 'flying' } }],
+        generation: 1,
+    },
+    {
+        name: 'weedle',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png',
+        },
+        types: [{ type: { name: 'bug' } }, { type: { name: 'poison' } }],
+        generation: 1,
+    },
+    {
+        name: 'kakuna',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/14.png',
+        },
+        types: [{ type: { name: 'bug' } }, { type: { name: 'poison' } }],
+        generation: 1,
+    },
+    {
+        name: 'beedrill',
+        sprites: {
+            front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/15.png',
+        },
+        types: [{ type: { name: 'bug' } }, { type: { name: 'poison' } }],
+        generation: 1,
+    },
+    {
+        name: 'chikorita',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/152.png' },
+        types: [{ type: { name: 'grass' } }],
+        generation: 2,
+    },
+    {
+        name: 'bayleef',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/153.png' },
+        types: [{ type: { name: 'grass' } }],
+        generation: 2,
+    },
+    {
+        name: 'meganium',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/154.png' },
+        types: [{ type: { name: 'grass' } }],
+        generation: 2,
+    },
+    {
+        name: 'cyndaquil',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/155.png' },
+        types: [{ type: { name: 'fire' } }],
+        generation: 2,
+    },
+    {
+        name: 'quilava',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/156.png' },
+        types: [{ type: { name: 'fire' } }],
+        generation: 2,
+    },
+    {
+        name: 'typhlosion',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/157.png' },
+        types: [{ type: { name: 'fire' } }],
+        generation: 2,
+    },
+    {
+        name: 'totodile',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/158.png' },
+        types: [{ type: { name: 'water' } }],
+        generation: 2,
+    },
+    {
+        name: 'croconaw',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/159.png' },
+        types: [{ type: { name: 'water' } }],
+        generation: 2,
+    },
+    {
+        name: 'feraligatr',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/160.png' },
+        types: [{ type: { name: 'water' } }],
+        generation: 2,
+    },
+    {
+        name: 'sentret',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/161.png' },
+        types: [{ type: { name: 'normal' } }],
+        generation: 2,
+    },
+    {
+        name: 'furret',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/162.png' },
+        types: [{ type: { name: 'normal' } }],
+        generation: 2,
+    },
+    {
+        name: 'hoothoot',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/163.png' },
+        types: [{ type: { name: 'normal' } }, { type: { name: 'flying' } }],
+        generation: 2,
+    },
+    {
+        name: 'noctowl',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/164.png' },
+        types: [{ type: { name: 'normal' } }, { type: { name: 'flying' } }],
+        generation: 2,
+    },
+    {
+        name: 'ledyba',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/165.png' },
+        types: [{ type: { name: 'bug' } }, { type: { name: 'flying' } }],
+        generation: 2,
+    },
+    {
+        name: 'ledian',
+        sprites: { front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/166.png' },
+        types: [{ type: { name: 'bug' } }, { type: { name: 'flying' } }],
+        generation: 2,
+    },
+    {
         name: 'treecko',
         sprites: {
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/252.png',
         },
         types: [{ type: { name: 'grass' } }],
+        generation: 3,
     },
     {
         name: 'grovyle',
@@ -30,6 +241,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/253.png',
         },
         types: [{ type: { name: 'grass' } }],
+        generation: 3,
     },
     {
         name: 'sceptile',
@@ -37,6 +249,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/254.png',
         },
         types: [{ type: { name: 'grass' } }],
+        generation: 3,
     },
 
     {
@@ -45,6 +258,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/255.png',
         },
         types: [{ type: { name: 'fire' } }],
+        generation: 3,
     },
     {
         name: 'combusken',
@@ -52,6 +266,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/256.png',
         },
         types: [{ type: { name: 'fire' } }, { type: { name: 'fighting' } }],
+        generation: 3,
     },
     {
         name: 'blaziken',
@@ -59,6 +274,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/257.png',
         },
         types: [{ type: { name: 'fire' } }, { type: { name: 'fighting' } }],
+        generation: 3,
     },
 
     {
@@ -67,6 +283,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/258.png',
         },
         types: [{ type: { name: 'water' } }],
+        generation: 3,
     },
     {
         name: 'marshtomp',
@@ -74,6 +291,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/259.png',
         },
         types: [{ type: { name: 'water' } }, { type: { name: 'ground' } }],
+        generation: 3,
     },
     {
         name: 'swampert',
@@ -81,6 +299,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/260.png',
         },
         types: [{ type: { name: 'water' } }, { type: { name: 'ground' } }],
+        generation: 3,
     },
 
     {
@@ -89,6 +308,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/280.png',
         },
         types: [{ type: { name: 'psychic' } }, { type: { name: 'fairy' } }],
+        generation: 3,
     },
     {
         name: 'gardevoir',
@@ -96,6 +316,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/282.png',
         },
         types: [{ type: { name: 'psychic' } }, { type: { name: 'fairy' } }],
+        generation: 3,
     },
     {
         name: 'slaking',
@@ -103,6 +324,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/289.png',
         },
         types: [{ type: { name: 'normal' } }],
+        generation: 3,
     },
     {
         name: 'shedinja',
@@ -110,6 +332,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/292.png',
         },
         types: [{ type: { name: 'bug' } }, { type: { name: 'ghost' } }],
+        generation: 3,
     },
     {
         name: 'mawile',
@@ -117,6 +340,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/303.png',
         },
         types: [{ type: { name: 'steel' } }, { type: { name: 'fairy' } }],
+        generation: 3,
     },
     {
         name: 'aggron',
@@ -124,6 +348,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/306.png',
         },
         types: [{ type: { name: 'steel' } }, { type: { name: 'rock' } }],
+        generation: 3,
     },
     {
         name: 'medicham',
@@ -131,6 +356,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/308.png',
         },
         types: [{ type: { name: 'fighting' } }, { type: { name: 'psychic' } }],
+        generation: 3,
     },
     {
         name: 'manectric',
@@ -138,6 +364,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/310.png',
         },
         types: [{ type: { name: 'electric' } }],
+        generation: 3,
     },
     {
         name: 'altaria',
@@ -145,6 +372,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/334.png',
         },
         types: [{ type: { name: 'dragon' } }, { type: { name: 'flying' } }],
+        generation: 3,
     },
     {
         name: 'seviper',
@@ -152,6 +380,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/336.png',
         },
         types: [{ type: { name: 'poison' } }],
+        generation: 3,
     },
     {
         name: 'zangoose',
@@ -159,6 +388,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/335.png',
         },
         types: [{ type: { name: 'normal' } }],
+        generation: 3,
     },
     {
         name: 'claydol',
@@ -166,6 +396,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/344.png',
         },
         types: [{ type: { name: 'ground' } }, { type: { name: 'psychic' } }],
+        generation: 3,
     },
     {
         name: 'milotic',
@@ -173,6 +404,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/350.png',
         },
         types: [{ type: { name: 'water' } }],
+        generation: 3,
     },
     {
         name: 'castform',
@@ -180,6 +412,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/351.png',
         },
         types: [{ type: { name: 'normal' } }],
+        generation: 3,
     },
     {
         name: 'banette',
@@ -187,6 +420,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/354.png',
         },
         types: [{ type: { name: 'ghost' } }],
+        generation: 3,
     },
     {
         name: 'tropius',
@@ -194,6 +428,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/357.png',
         },
         types: [{ type: { name: 'grass' } }, { type: { name: 'flying' } }],
+        generation: 3,
     },
     {
         name: 'absol',
@@ -201,6 +436,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/359.png',
         },
         types: [{ type: { name: 'dark' } }],
+        generation: 3,
     },
     {
         name: 'glalie',
@@ -208,6 +444,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/362.png',
         },
         types: [{ type: { name: 'ice' } }],
+        generation: 3,
     },
     {
         name: 'salamence',
@@ -215,6 +452,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/373.png',
         },
         types: [{ type: { name: 'dragon' } }, { type: { name: 'flying' } }],
+        generation: 3,
     },
     {
         name: 'metagross',
@@ -222,6 +460,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/376.png',
         },
         types: [{ type: { name: 'steel' } }, { type: { name: 'psychic' } }],
+        generation: 3,
     },
     {
         name: 'latias',
@@ -229,6 +468,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/380.png',
         },
         types: [{ type: { name: 'dragon' } }, { type: { name: 'psychic' } }],
+        generation: 3,
     },
     {
         name: 'latios',
@@ -236,6 +476,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/381.png',
         },
         types: [{ type: { name: 'dragon' } }, { type: { name: 'psychic' } }],
+        generation: 3,
     },
     {
         name: 'kyogre',
@@ -243,6 +484,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/382.png',
         },
         types: [{ type: { name: 'water' } }],
+        generation: 3,
     },
     {
         name: 'groudon',
@@ -250,6 +492,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/383.png',
         },
         types: [{ type: { name: 'ground' } }],
+        generation: 3,
     },
     {
         name: 'rayquaza',
@@ -257,6 +500,7 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/384.png',
         },
         types: [{ type: { name: 'dragon' } }, { type: { name: 'flying' } }],
+        generation: 3,
     },
     {
         name: 'jirachi',
@@ -264,8 +508,10 @@ const staticData = [
             front_default: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/385.png',
         },
         types: [{ type: { name: 'steel' } }, { type: { name: 'psychic' } }],
+        generation: 3,
     },
 ];
+
 
 const allTypes = [
     'all', 'grass', 'fire', 'water', 'electric', 'normal', 'psychic', 'dark', 'fairy',

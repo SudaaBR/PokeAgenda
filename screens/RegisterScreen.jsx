@@ -1,117 +1,114 @@
-import React, { useContext } from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity } from 'react-native';
-import { FavoritesContext } from '../contexts/FavoritesContext';
-import { AntDesign } from '@expo/vector-icons';
+import React, { useState } from 'react';
+import {
+    View,
+    Text,
+    TextInput,
+    StyleSheet,
+    ImageBackground,
+    TouchableOpacity,
+    KeyboardAvoidingView,
+    Platform,
+} from 'react-native';
 
-export default function PokemonCard({ pokemon }) {
-    if (!pokemon) return null;
+export default function RegisterScreen({ navigation }) {
+    const [email, setEmail] = useState('');
+    const [senha, setSenha] = useState('');
 
-    const { isFavorite, toggleFavorite } = useContext(FavoritesContext);
-    const favorite = isFavorite(pokemon);
+    const handleRegister = () => {
+        if (email.trim() === '' || senha.trim() === '') {
+            alert('Por favor, preencha todos os campos');
+            return;
+        }
 
-    const displayName = pokemon.name
-        ? pokemon.name.charAt(0).toUpperCase() + pokemon.name.slice(1)
-        : '???';
+        alert('Conta criada com sucesso!');
+        navigation.navigate('Login');
+    };
 
     return (
-        <View style={styles.card}>
-            <Image
-                source={{ uri: pokemon.sprites?.front_default || 'https://via.placeholder.com/70' }}
-                style={styles.image}
-            />
-            <View style={styles.info}>
-                <Text style={styles.name}>{displayName}</Text>
-                <View style={styles.typesContainer}>
-                    {pokemon.types.map((t, index) => (
-                        <View
-                            key={index}
-                            style={[styles.typeBadge, { backgroundColor: getTypeColor(t.type.name) }]}
-                        >
-                            <Text style={styles.typeText}>{t.type.name}</Text>
-                        </View>
-                    ))}
-                </View>
-            </View>
-
-            <TouchableOpacity
-                style={styles.favoriteButton}
-                onPress={() => toggleFavorite(pokemon)}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        <ImageBackground
+            source={require('../assets/fundoRegistro.jpg')}
+            style={styles.background}
+            resizeMode="cover"
+        >
+            <KeyboardAvoidingView
+                style={styles.keyboardAvoid}
+                behavior={Platform.OS === 'ios' ? 'padding' : undefined}
             >
-                <AntDesign
-                    name={favorite ? 'heart' : 'hearto'}
-                    size={24}
-                    color={favorite ? '#EF5350' : '#aaa'}
-                />
-            </TouchableOpacity>
-        </View>
+                <View style={styles.container}>
+                    <Text style={styles.title}>Criar Conta</Text>
+
+                    <TextInput
+                        placeholder="Email"
+                        placeholderTextColor="#fff"
+                        style={styles.input}
+                        value={email}
+                        onChangeText={setEmail}
+                    />
+
+                    <TextInput
+                        placeholder="Senha"
+                        placeholderTextColor="#fff"
+                        style={styles.input}
+                        secureTextEntry
+                        value={senha}
+                        onChangeText={setSenha}
+                    />
+
+                    <TouchableOpacity style={styles.button} onPress={handleRegister}>
+                        <Text style={styles.buttonText}>Registrar</Text>
+                    </TouchableOpacity>
+
+                    <TouchableOpacity onPress={() => navigation.navigate('Login')}>
+                        <Text style={styles.registerText}>Já tem conta? Faça login</Text>
+                    </TouchableOpacity>
+                </View>
+            </KeyboardAvoidingView>
+        </ImageBackground>
     );
 }
 
-function getTypeColor(type) {
-    const colors = {
-        grass: '#78C850',
-        fire: '#F08030',
-        water: '#6890F0',
-        electric: '#F8D030',
-        poison: '#A040A0',
-        normal: '#A8A878',
-        bug: '#A8B820',
-        flying: '#A890F0',
-        fighting: '#C03028',
-        psychic: '#F85888',
-        rock: '#B8A038',
-        ghost: '#705898',
-        ice: '#98D8D8',
-        dragon: '#7038F8',
-        dark: '#705848',
-        steel: '#B8B8D0',
-        fairy: '#EE99AC',
-        default: '#A0A0A0',
-        ground: '#983804ff',
-    };
-    return colors[type] || colors.default;
-}
-
 const styles = StyleSheet.create({
-    card: {
-        flexDirection: 'row',
-        backgroundColor: '#f9f9f9',
-        borderRadius: 12,
-        padding: 12,
-        marginBottom: 12,
-        alignItems: 'center',
-        elevation: 2,
-    },
-    image: {
-        width: 70,
-        height: 70,
-    },
-    info: {
+    background: {
         flex: 1,
-        marginLeft: 12,
     },
-    name: {
-        fontSize: 18,
-        fontWeight: 'bold',
+    keyboardAvoid: {
+        flex: 1,
+        justifyContent: 'center',
     },
-    typesContainer: {
-        flexDirection: 'row',
-        marginTop: 4,
-    },
-    typeBadge: {
+    container: {
+        backgroundColor: 'rgba(0, 0, 0, 0.6)',
+        padding: 20,
+        margin: 20,
         borderRadius: 12,
-        paddingHorizontal: 8,
-        paddingVertical: 4,
-        marginRight: 6,
     },
-    typeText: {
+    title: {
+        fontSize: 28,
         color: '#fff',
         fontWeight: 'bold',
-        textTransform: 'capitalize',
-        fontSize: 12,
+        textAlign: 'center',
+        marginBottom: 20,
     },
-    favoriteButton: {
-        padding: 4,
+    input: {
+        borderBottomWidth: 1,
+        borderBottomColor: '#fff',
+        marginBottom: 20,
+        color: '#fff',
+        padding: 8,
+    },
+    button: {
+        backgroundColor: '#EF5350',
+        padding: 12,
+        borderRadius: 10,
+        marginBottom: 15,
+    },
+    buttonText: {
+        color: '#fff',
+        textAlign: 'center',
+        fontWeight: 'bold',
+    },
+    registerText: {
+        color: '#fff',
+        textAlign: 'center',
+        textDecorationLine: 'underline',
     },
 });
